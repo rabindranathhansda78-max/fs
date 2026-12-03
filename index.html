@@ -704,5 +704,106 @@ pageEl.addEventListener("click", e => {
   if (load) loadTrailer(load.dataset.trLoad);
 });
 </script>
+<style>
+#page .pnav{position:sticky;top:12px;z-index:30;margin:12px auto 0;width:min(1100px,92%);display:flex;align-items:center;gap:18px;padding:10px 12px 10px 22px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%)}
+#page .pnav .back{margin-left:auto;width:42px;height:42px;border-radius:50%;background:#ffffff0d;border:1px solid var(--line);color:var(--t);font-size:1rem;cursor:pointer;transition:.25s}
+#page .pnav .back:hover{border-color:var(--b);box-shadow:0 0 0 4px #22d3ee22}
+#page .mv-hero2{position:relative;height:86vh;min-height:520px;display:flex;align-items:flex-end;padding:0 6% 80px;margin-top:-62px;overflow:hidden}
+#page .mv-hero2 .hero-bg{position:absolute;inset:0;background:#111 center/cover no-repeat;transform:scale(1.06);mask-image:linear-gradient(to bottom,#000 40%,transparent)}
+#page .mv-hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 10%,#07071288 55%,transparent),linear-gradient(to top,var(--bg),transparent 30%)}
+#page .mv-hero2 .hero-copy{position:relative;z-index:2;max-width:620px;animation:rise .9s both}
+@media(max-width:760px){
+  #page .mv-hero2{height:auto;min-height:0;padding:120px 6% 60px;display:block}
+  #page .mv-hero2 .hero-bg{mask-image:none}
+  #page .mv-hero2 .hero-copy h1{font-size:2.5rem}
+}
+</style>
+<script>
+function renderPage(m) {
+  pageMovieId = m.id;
+  const yt = trailerOf(m);
+  const imdb = String(m.imdb_id || m.id || "");
+  const link = imdb.startsWith("tt") ? `https://www.imdb.com/title/${imdb}` : "";
+  const genres = (m.genres || []).slice(0, 3);
+  const facts = [
+    m.imdbRating && `<b>★ ${esc(m.imdbRating)}</b>`,
+    m.releaseInfo || m.year,
+    m.runtime,
+    ...genres.slice(0, 2)
+  ].filter(Boolean).map(x => `<span>${String(x).startsWith("<b>") ? x : esc(x)}</span>`).join("");
+
+  const cover = yt
+    ? `<div class="mv-cover" data-tr-load="${esc(yt)}" style="background-image:url('${esc(bgOf(m))}')"><button aria-label="Play trailer">▶</button></div>`
+    : `<div class="mv-empty">Trailer coming soon</div>`;
+
+  pageEl.innerHTML = `
+    <nav class="pnav">
+      <div class="brand">CINEVAULT</div>
+      <button class="back" data-pg-close aria-label="Back">✕</button>
+    </nav>
+
+    <header class="mv-hero2">
+      <div class="hero-bg" style="background-image:url('${esc(bgOf(m))}')"></div>
+      <div class="hero-copy">
+        <span class="pill-tag"><i></i>${esc(genres[0] || "Movie")}</span>
+        <h1>${esc(m.name)}</h1>
+        <div class="facts">${facts}</div>
+        <p>${esc(m.description || "No description available.")}</p>
+        <div class="btns">
+          <button class="btn grad" data-pg-play>▶ Play</button>
+          <button class="btn glass" data-pg-trailer>Trailer</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="mv-stage-wrap" id="mvTrailer">
+      <h2>Trailer</h2>
+      <div class="mv-stage" id="mvStage">${cover}</div>
+    </section>
+
+    <section class="mv-info">
+      <div>${m.poster ? `<img src="${esc(m.poster)}" alt="${esc(m.name)}">` : ""}</div>
+      <div>
+        ${m.director?.length ? `<div class="lbl">Director</div><div class="ppl">${esc(m.director.join(", "))}</div>` : ""}
+        ${m.cast?.length ? `<div class="lbl">Cast</div><div class="ppl">${esc(m.cast.slice(0, 8).join(", "))}</div>` : ""}
+        ${genres.length ? `<div class="lbl">Genres</div><div class="ppl">${esc(genres.join(", "))}</div>` : ""}
+        ${link ? `<a class="ext" href="${link}" target="_blank" rel="noopener">View on IMDb ↗</a>` : ""}
+      </div>
+    </section>
+
+    <section class="mv-recs">
+      <h2>More like this</h2>
+      <div class="track" id="pgRecs"><span class="ppl">Loading...</span></div>
+    </section>`;
+  loadRecs(m);
+}
+</script>
+<style>
+#page .desc-panel{display:none;max-width:600px;margin-top:22px;padding:22px 24px;border-radius:18px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);color:#dbe3ef;line-height:1.75;font-size:1rem;animation:rise .4s both}
+#page .desc-panel.open{display:block}
+</style>
+<script>
+(function () {
+  const base = renderPage;
+  renderPage = function (m) {
+    base(m);
+    const copy = pageEl.querySelector(".mv-hero2 .hero-copy");
+    const p = copy && copy.querySelector(":scope > p");
+    if (!p) return;
+    const text = p.textContent;
+    p.remove();
+    const btns = copy.querySelector(".btns");
+    btns.insertAdjacentHTML("beforeend", `<button class="btn glass" data-desc>Description</button>`);
+    const panel = document.createElement("div");
+    panel.className = "desc-panel";
+    panel.id = "descPanel";
+    panel.textContent = text;
+    btns.insertAdjacentElement("afterend", panel);
+  };
+  pageEl.addEventListener("click", e => {
+    if (e.target.closest("[data-desc]")) $("descPanel")?.classList.toggle("open");
+  });
+})();
+</script>
 </body>
 </html>
