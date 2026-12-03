@@ -805,5 +805,185 @@ function renderPage(m) {
   });
 })();
 </script>
+<style>
+#page{overflow-x:hidden;color:var(--t)}
+#page .dp{min-height:100%;padding-bottom:40px;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+#page .dp-nav{position:sticky;top:10px;z-index:20;width:min(1100px,calc(100% - 24px));height:58px;margin:10px auto 0;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 20px;border-radius:999px;background:rgba(12,12,22,.55);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#page .dp-brand{font-weight:800;font-size:1.1rem;letter-spacing:.6px;background:linear-gradient(90deg,#8b5cf6,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+#page .dp-close{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:var(--t);font-size:.95rem;cursor:pointer;flex-shrink:0}
+#page .dp-hero{position:relative;min-height:min(82vh,760px);display:flex;align-items:flex-end;padding:40px 6% 64px;overflow:hidden;isolation:isolate}
+#page .dp-bg{position:absolute;inset:0;z-index:-2;background:#111 center/cover no-repeat;transform:scale(1.04)}
+#page .dp-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg) 0%,rgba(7,7,13,.6) 35%,transparent 70%),linear-gradient(90deg,rgba(7,7,13,.9) 0%,rgba(7,7,13,.4) 55%,transparent 100%)}
+#page .dp-copy{position:relative;z-index:2;max-width:640px;width:100%;animation:dpIn .8s both}
+#page .dp-title{font-size:clamp(2.2rem,8vw,4.4rem);font-weight:800;line-height:1.04;letter-spacing:-1.2px;margin-bottom:14px}
+#page .dp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:#a9b3c4;font-size:.92rem;margin-bottom:24px}
+#page .dp-rating{color:#fbbf24;font-weight:700}
+#page .dp-actions{display:flex;gap:10px;flex-wrap:wrap}
+#page .dp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:999px;font-family:inherit;font-size:.98rem;font-weight:600;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+#page .dp-play{background:linear-gradient(90deg,#8b5cf6,#f472b6);color:#fff;box-shadow:0 10px 26px rgba(139,92,246,.3)}
+#page .dp-trailer-btn{background:rgba(255,255,255,.08);color:var(--t);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+#page .dp-btn:active{transform:scale(.97)}
+#page .dp-desc-btn{margin-top:14px;height:36px;padding:0 16px;border-radius:999px;background:transparent;color:#b8c2d3;border:1px solid rgba(255,255,255,.12);font-family:inherit;font-size:.82rem;font-weight:500;cursor:pointer}
+#page .dp-desc{display:none;margin-top:16px;max-width:560px;color:#cbd5e1;line-height:1.7;font-size:.97rem}
+#page .dp-desc.open{display:block;animation:dpIn .35s both}
+#page .dp-sec{padding:44px 6% 0;max-width:1180px;margin:0 auto}
+#page .dp-sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+#page .dp-sh h2{font-size:1.4rem;font-weight:700;letter-spacing:-.3px}
+#page .dp-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0c0c16;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#page .dp-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#page .dp-cover{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#111 center/cover no-repeat;cursor:pointer;display:grid;place-items:center}
+#page .dp-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,7,13,.7),rgba(7,7,13,.25))}
+#page .dp-circle{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#f472b6);color:#fff;font-size:1.25rem;padding-left:4px;box-shadow:0 12px 30px rgba(139,92,246,.35);transition:transform .3s}
+#page .dp-cover:active .dp-circle{transform:scale(.92)}
+#page .dp-empty{position:absolute;inset:0;display:grid;place-items:center;color:#8b93a6;font-size:.95rem}
+#page .dp-info{display:grid;grid-template-columns:200px 1fr;gap:44px;align-items:start;max-width:1180px;margin:0 auto;padding:52px 6% 0}
+#page .dp-info img{width:100%;border-radius:18px;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#page .dp-lbl{font-size:.72rem;letter-spacing:1.6px;text-transform:uppercase;color:#22d3ee;font-weight:700;margin:0 0 6px}
+#page .dp-val{color:#cbd5e1;line-height:1.6;margin-bottom:22px}
+#page .dp-link{display:inline-flex;margin-top:4px;padding:11px 20px;border-radius:999px;background:#fff;color:#000;font-weight:600;text-decoration:none;font-size:.92rem}
+#page .dp-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#page .dp-rail::-webkit-scrollbar{display:none}
+#page .dp-card{flex:0 0 150px;scroll-snap-align:start;cursor:pointer}
+#page .dp-poster{aspect-ratio:2/3;border-radius:18px;overflow:hidden;background:#15152a;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .35s}
+#page .dp-poster img{width:100%;height:100%;object-fit:cover;display:block}
+#page .dp-ct{margin-top:10px;font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page .dp-cs{color:#8b93a6;font-size:.8rem;margin-top:2px}
+#page .dp-card:active .dp-poster{transform:scale(.97)}
+#page .dp-muted{color:#8b93a6;font-size:.92rem}
+@media(hover:hover){
+  #page .dp-btn:hover{transform:translateY(-2px)}
+  #page .dp-cover:hover .dp-circle{transform:scale(1.08)}
+  #page .dp-card:hover .dp-poster{transform:translateY(-6px)}
+}
+@keyframes dpIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+  #page .dp-nav{width:calc(100% - 20px);height:54px}
+  #page .dp-hero{min-height:min(78vh,640px);padding:28px 6% 40px}
+  #page .dp-title{font-size:2.3rem}
+  #page .dp-meta{font-size:.85rem;gap:4px 12px}
+  #page .dp-actions{flex-wrap:nowrap}
+  #page .dp-btn{flex:1;height:48px;padding:0 14px;font-size:.95rem;min-width:0}
+  #page .dp-sec{padding:36px 5% 0}
+  #page .dp-info{grid-template-columns:118px 1fr;gap:18px;padding:40px 5% 0}
+  #page .dp-card{flex-basis:140px}
+  #page .dp-circle{width:58px;height:58px;font-size:1rem}
+}
+</style>
+<script>
+function trailerOf(m) {
+  return (m.trailerStreams || []).find(t => t.ytId)?.ytId
+      || (m.trailers || []).find(t => t.source)?.source || "";
+}
+
+function openSheet(id) {
+  const m = store[id];
+  if (!m) return;
+  renderPage(m);
+  pageEl.classList.add("open");
+  document.body.style.overflow = "hidden";
+  pageEl.scrollTop = 0;
+}
+
+function closeSheet() {
+  pageEl.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function renderPage(m) {
+  pageMovieId = m.id;
+  const yt = trailerOf(m);
+  const imdb = String(m.imdb_id || m.id || "");
+  const link = imdb.startsWith("tt") ? `https://www.imdb.com/title/${imdb}` : "";
+  const genres = (m.genres || []).slice(0, 3);
+  const bg = bgOf(m);
+  const meta = [m.releaseInfo || m.year, m.runtime, ...genres].filter(Boolean);
+
+  const cover = yt
+    ? `<button class="dp-cover" data-tr-load="${esc(yt)}" style="background-image:url('${esc(bg)}')" aria-label="Play trailer"><span class="dp-circle">▶</span></button>`
+    : `<div class="dp-empty">Trailer coming soon</div>`;
+
+  pageEl.innerHTML = `
+    <div class="dp">
+      <nav class="dp-nav">
+        <div class="dp-brand">CINEVAULT</div>
+        <button class="dp-close" data-pg-close aria-label="Close">✕</button>
+      </nav>
+
+      <header class="dp-hero">
+        <div class="dp-bg" style="background-image:url('${esc(bg)}')"></div>
+        <div class="dp-copy">
+          <h1 class="dp-title">${esc(m.name)}</h1>
+          <div class="dp-meta">
+            ${m.imdbRating ? `<span class="dp-rating">★ ${esc(m.imdbRating)}</span>` : ""}
+            ${meta.map(x => `<span>${esc(x)}</span>`).join("")}
+          </div>
+          <div class="dp-actions">
+            <button class="dp-btn dp-play" data-pg-play>▶ Play</button>
+            <button class="dp-btn dp-trailer-btn" data-pg-trailer>Trailer</button>
+          </div>
+          <button class="dp-desc-btn" data-dp-desc aria-expanded="false">Description</button>
+          <p class="dp-desc" id="dpDesc">${esc(m.description || "No description available.")}</p>
+        </div>
+      </header>
+
+      <section class="dp-sec" id="mvTrailer">
+        <div class="dp-sh"><h2>Trailer</h2></div>
+        <div class="dp-stage" id="mvStage">${cover}</div>
+      </section>
+
+      <section class="dp-info">
+        <div>${m.poster ? `<img src="${esc(m.poster)}" alt="${esc(m.name)}">` : ""}</div>
+        <div>
+          ${m.director?.length ? `<p class="dp-lbl">Director</p><p class="dp-val">${esc(m.director.join(", "))}</p>` : ""}
+          ${m.cast?.length ? `<p class="dp-lbl">Cast</p><p class="dp-val">${esc(m.cast.slice(0, 8).join(", "))}</p>` : ""}
+          ${genres.length ? `<p class="dp-lbl">Genres</p><p class="dp-val">${esc(genres.join(", "))}</p>` : ""}
+          ${link ? `<a class="dp-link" href="${link}" target="_blank" rel="noopener">View on IMDb ↗</a>` : ""}
+        </div>
+      </section>
+
+      <section class="dp-sec">
+        <div class="dp-sh"><h2>More like this</h2></div>
+        <div class="dp-rail" id="pgRecs"><span class="dp-muted">Loading...</span></div>
+      </section>
+    </div>`;
+  loadRecs(m);
+}
+
+function recCard(m) {
+  return `<div class="dp-card" data-id="${esc(m.id)}">
+    <div class="dp-poster">${m.poster ? `<img src="${esc(m.poster)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
+    <div class="dp-ct">${esc(m.name)}</div>
+    <div class="dp-cs">${esc(m.releaseInfo || m.year || "")}</div>
+  </div>`;
+}
+
+async function loadRecs(m) {
+  const token = m.id;
+  const g = (m.genres || []).find(x => CHIPS.includes(x));
+  try {
+    let list = g ? await fetchCat(`top/genre=${encodeURIComponent(g)}`) : [];
+    if (!list.length) list = await fetchCat("top");
+    if (pageMovieId !== token) return;
+    list = list.filter(x => x.id !== m.id).slice(0, 14);
+    $("pgRecs").innerHTML = list.length
+      ? list.map(recCard).join("")
+      : `<span class="dp-muted">No recommendations found.</span>`;
+  } catch (e) {
+    if (pageMovieId === token) $("pgRecs").innerHTML = `<span class="dp-muted">Couldn't load recommendations.</span>`;
+  }
+}
+
+function loadTrailer(yt) {
+  $("mvStage").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Trailer"></iframe>`;
+}
+
+pageEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-dp-desc]");
+  if (!b) return;
+  const open = $("dpDesc").classList.toggle("open");
+  b.textContent = open ? "Hide description" : "Description";
+  b.setAttribute("aria-expanded", String(open));
+});
+</script>
 </body>
 </html>
