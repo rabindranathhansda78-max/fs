@@ -326,5 +326,79 @@ document.addEventListener("click", e => {
   }
 });
 </script>
+<style>
+.sheet{position:relative}
+.lay{position:absolute;top:14px;left:14px;z-index:4;display:flex;gap:6px;padding:4px;border-radius:999px;background:#070712cc;border:1px solid var(--line);backdrop-filter:blur(10px)}
+.lb{padding:7px 14px;border-radius:999px;font-size:.8rem;color:var(--m)}
+.lb.on{background:linear-gradient(90deg,#8b5cf6,#f472b6);color:#fff}
+.hb{height:300px;background:#111 center/cover no-repeat;position:relative}
+.hb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0f0f1f,transparent 60%)}
+.sheet.l1{display:block}
+.sheet.l1 .txt{position:relative;margin-top:-90px;padding-top:0}
+.sheet.l1 .txt h2{font-size:2.4rem}
+.sheet.l3{grid-template-columns:1fr}
+.sheet.l3 .txt{text-align:center;padding:60px 36px 32px}
+.sheet.l3 .facts{justify-content:center}
+.sheet.l3 .trbtn,.sheet.l3 .ext{display:inline-flex}
+.sheet.l3 .lbl{margin-top:20px}
+@media(max-width:760px){
+  .sheet.l2{grid-template-columns:1fr}
+  .sheet.l2 img{height:260px;min-height:0}
+  .sheet.l3 .txt{padding:60px 22px 26px}
+}
+</style>
+<script>
+let sheetMovie = null, sheetLay = 2;
+
+function openSheet(id) {
+  const m = store[id];
+  if (!m) return;
+  sheetMovie = m;
+  drawSheet();
+  $("veil").classList.add("open");
+}
+
+function drawSheet() {
+  const m = sheetMovie;
+  if (!m) return;
+  const imdb = String(m.imdb_id || m.id || "");
+  const link = imdb.startsWith("tt") ? `https://www.imdb.com/title/${imdb}` : "";
+  const yt = (m.trailerStreams || []).find(t => t.ytId)?.ytId
+          || (m.trailers || []).find(t => t.source)?.source || "";
+  const trailerHref = yt
+    ? `https://www.youtube.com/watch?v=${yt}`
+    : `https://www.youtube.com/results?search_query=${encodeURIComponent(m.name + " official trailer")}`;
+  const facts = [m.imdbRating && `<b>★ ${esc(m.imdbRating)}</b>`, m.releaseInfo || m.year, m.runtime, ...(m.genres || []).slice(0, 3)]
+    .filter(Boolean).map(x => `<span>${String(x).startsWith("<b>") ? x : esc(x)}</span>`).join("");
+  const names = ["Cinematic", "Split", "Minimal"];
+
+  const media = sheetLay === 1
+    ? `<div class="hb" style="background-image:url('${esc(bgOf(m))}')"></div>`
+    : (m.poster ? `<div><img src="${esc(m.poster)}" alt=""></div>` : "");
+
+  $("sheet").className = `sheet l${sheetLay}`;
+  $("sheet").innerHTML = `
+    <div class="lay">${names.map((n, i) => `<button class="lb ${i + 1 === sheetLay ? "on" : ""}" data-lay="${i + 1}">${n}</button>`).join("")}</div>
+    ${media}
+    <div class="txt">
+      <button class="x" data-close aria-label="Close">✕</button>
+      <h2>${esc(m.name)}</h2>
+      <div class="facts">${facts}</div>
+      <p>${esc(m.description || "No description available.")}</p>
+      <div class="vid" id="vid">${yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(yt)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>` : ""}</div>
+      <button class="trbtn" data-trailer="${yt ? "embed" : "search"}" data-href="${esc(trailerHref)}">▶ Watch trailer</button>
+      ${m.director?.length ? `<div class="lbl">Director</div><div class="ppl">${esc(m.director.join(", "))}</div>` : ""}
+      ${m.cast?.length ? `<div class="lbl">Cast</div><div class="ppl">${esc(m.cast.slice(0, 6).join(", "))}</div>` : ""}
+      ${link ? `<a class="ext" href="${link}" target="_blank" rel="noopener">View on IMDb ↗</a>` : ""}
+    </div>`;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-lay]");
+  if (!b) return;
+  sheetLay = +b.dataset.lay;
+  drawSheet();
+});
+</script>
 </body>
 </html>
