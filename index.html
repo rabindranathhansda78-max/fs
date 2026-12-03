@@ -519,5 +519,190 @@ pageEl.addEventListener("click", e => {
 
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 </script>
+<style>
+nav .sbtn{margin-left:auto;width:42px;height:42px;border-radius:50%;background:var(--glass);border:1px solid var(--line);color:var(--t);font-size:1rem;display:grid;place-items:center;flex-shrink:0;transition:.25s}
+nav .sbtn:hover{border-color:var(--b);box-shadow:0 0 0 4px #22d3ee22}
+#spanel{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-start;justify-content:center;padding:110px 20px 0;background:#070712d9;backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .3s}
+#spanel.open{opacity:1;pointer-events:auto}
+.sbox{position:relative;width:min(640px,100%);transform:translateY(-12px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#spanel.open .sbox{transform:none}
+.sbox input{width:100%;margin:0!important;padding:20px 60px 20px 26px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--t);font-size:1.1rem;outline:0;box-shadow:0 20px 60px #0008}
+.sbox input::placeholder{color:var(--m)}
+.sbox input:focus{border-color:var(--b);box-shadow:0 0 0 4px #22d3ee22,0 20px 60px #0008}
+.sclose{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:#ffffff14;color:var(--t);font-size:1rem}
+.sclose:hover{background:#ffffff26}
+.shint{margin-top:14px;text-align:center;color:var(--m);font-size:.85rem}
+</style>
+<script>
+(function () {
+  const nav = document.querySelector("nav");
+  const input = document.getElementById("q");
+
+  const btn = document.createElement("button");
+  btn.className = "sbtn";
+  btn.setAttribute("aria-label", "Search");
+  btn.innerHTML = "&#128269;";
+  nav.appendChild(btn);
+
+  const panel = document.createElement("div");
+  panel.id = "spanel";
+  const box = document.createElement("div");
+  box.className = "sbox";
+  const close = document.createElement("button");
+  close.className = "sclose";
+  close.setAttribute("aria-label", "Close search");
+  close.textContent = "✕";
+  box.appendChild(input);
+  box.appendChild(close);
+  panel.appendChild(box);
+  document.body.appendChild(panel);
+
+  const openSearch = () => { panel.classList.add("open"); setTimeout(() => input.focus(), 60); };
+  const closeSearch = () => { panel.classList.remove("open"); input.blur(); };
+
+  btn.addEventListener("click", () => panel.classList.contains("open") ? closeSearch() : openSearch());
+  close.addEventListener("click", closeSearch);
+  panel.addEventListener("click", e => { if (e.target === panel) closeSearch(); });
+  input.addEventListener("keydown", e => { if (e.key === "Enter") closeSearch(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSearch(); });
+  panel.addEventListener("transitionend", () => { if (!panel.classList.contains("open")) input.value = input.value; });
+})();
+</script>
+<style>
+#page .mv-hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:0 6% 70px;background:#111 center/cover no-repeat;isolation:isolate;overflow:hidden}
+#page .mv-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 6%,#070712b0 50%,#07071244),linear-gradient(to top,var(--bg) 4%,transparent 45%)}
+#page .mv-copy{position:relative;z-index:2;max-width:680px;animation:rise .8s both}
+#page .mv-copy h1{font-size:clamp(2.6rem,6vw,5rem);font-weight:800;line-height:1;letter-spacing:-1.5px;margin-bottom:16px}
+#page .mv-desc{color:#cbd5e1;line-height:1.7;margin:0 0 28px;max-width:600px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#page .mv-back{position:absolute;top:20px;left:20px;z-index:3;padding:10px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);color:var(--t);font-size:.9rem;cursor:pointer}
+#page .mv-back:hover{border-color:var(--b)}
+#page .mv-stage-wrap{max-width:1100px;margin:0 auto;padding:60px 6% 0}
+#page .mv-stage-wrap h2{font-size:1.4rem;font-weight:700;margin-bottom:16px}
+#page .mv-stage{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 70px #000a}
+#page .mv-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#page .mv-cover{position:absolute;inset:0;background:#111 center/cover no-repeat;display:grid;place-items:center;cursor:pointer}
+#page .mv-cover::after{content:"";position:absolute;inset:0;background:#070712aa;transition:.3s}
+#page .mv-cover:hover::after{background:#07071270}
+#page .mv-cover button{position:relative;z-index:1;width:88px;height:88px;border-radius:50%;border:0;background:linear-gradient(135deg,#8b5cf6,#f472b6);color:#fff;font-size:1.7rem;box-shadow:0 0 0 14px #ffffff12;cursor:pointer;transition:transform .3s}
+#page .mv-cover:hover button{transform:scale(1.07)}
+#page .mv-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--m);font-size:1rem}
+#page .mv-info{max-width:1100px;margin:0 auto;padding:60px 6% 90px;display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}
+#page .mv-info img{width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 50px #0009}
+#page .mv-info .lbl{margin-top:24px}
+#page .mv-info .lbl:first-child{margin-top:0}
+#page .mv-info .ppl{font-size:1rem}
+#page .mv-recs{max-width:1400px;margin:0 auto;padding:0 6% 90px}
+#page .mv-recs h2{font-size:1.5rem;font-weight:700;margin-bottom:18px}
+#page .mv-recs .track{padding:6px 0 16px}
+#page .mv-recs .track .card{flex:0 0 160px}
+@media(max-width:760px){
+  #page .mv-hero{min-height:74vh;padding:0 6% 44px}
+  #page .mv-stage-wrap{padding-top:40px}
+  #page .mv-info{grid-template-columns:1fr;gap:26px;padding:40px 6% 60px}
+  #page .mv-info img{max-width:200px}
+}
+</style>
+<script>
+const PLAY_URL = "";
+
+function trailerOf(m) {
+  return (m.trailerStreams || []).find(t => t.ytId)?.ytId
+      || (m.trailers || []).find(t => t.source)?.source || "";
+}
+
+function openSheet(id) {
+  const m = store[id];
+  if (!m) return;
+  renderPage(m);
+  pageEl.classList.add("open");
+  document.body.style.overflow = "hidden";
+  pageEl.scrollTop = 0;
+}
+
+function renderPage(m) {
+  pageMovieId = m.id;
+  const yt = trailerOf(m);
+  const imdb = String(m.imdb_id || m.id || "");
+  const link = imdb.startsWith("tt") ? `https://www.imdb.com/title/${imdb}` : "";
+  const genres = (m.genres || []).slice(0, 3);
+  const facts = [
+    m.imdbRating && `<b>★ ${esc(m.imdbRating)}</b>`,
+    m.releaseInfo || m.year,
+    m.runtime
+  ].filter(Boolean).map(x => `<span>${String(x).startsWith("<b>") ? x : esc(x)}</span>`).join("");
+
+  const cover = yt
+    ? `<div class="mv-cover" data-tr-load="${esc(yt)}" style="background-image:url('${esc(bgOf(m))}')"><button aria-label="Play trailer">▶</button></div>`
+    : `<div class="mv-empty">Trailer coming soon</div>`;
+
+  pageEl.innerHTML = `
+    <section class="mv-hero" style="background-image:url('${esc(bgOf(m))}')">
+      <button class="mv-back" data-pg-close>← Back</button>
+      <div class="mv-copy">
+        <span class="pill-tag"><i></i>${esc(genres.join(" · ") || "Movie")}</span>
+        <h1>${esc(m.name)}</h1>
+        <div class="facts">${facts}</div>
+        <p class="mv-desc">${esc(m.description || "No description available.")}</p>
+        <div class="btns">
+          <button class="btn grad" data-pg-play>▶ Play</button>
+          <button class="btn glass" data-pg-trailer>Trailer</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mv-stage-wrap" id="mvTrailer">
+      <h2>Trailer</h2>
+      <div class="mv-stage" id="mvStage">${cover}</div>
+    </section>
+
+    <section class="mv-info">
+      <div>${m.poster ? `<img src="${esc(m.poster)}" alt="${esc(m.name)}">` : ""}</div>
+      <div>
+        ${m.director?.length ? `<div class="lbl">Director</div><div class="ppl">${esc(m.director.join(", "))}</div>` : ""}
+        ${m.cast?.length ? `<div class="lbl">Cast</div><div class="ppl">${esc(m.cast.slice(0, 8).join(", "))}</div>` : ""}
+        ${genres.length ? `<div class="lbl">Genres</div><div class="ppl">${esc(genres.join(", "))}</div>` : ""}
+        ${link ? `<a class="ext" href="${link}" target="_blank" rel="noopener">View on IMDb ↗</a>` : ""}
+      </div>
+    </section>
+
+    <section class="mv-recs">
+      <h2>More like this</h2>
+      <div class="track" id="pgRecs"><span class="ppl">Loading...</span></div>
+    </section>`;
+  loadRecs(m);
+}
+
+function loadTrailer(yt) {
+  $("mvStage").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Trailer"></iframe>`;
+}
+
+async function loadRecs(m) {
+  const token = m.id;
+  const g = (m.genres || []).find(x => CHIPS.includes(x));
+  try {
+    let list = g ? await fetchCat(`top/genre=${encodeURIComponent(g)}`) : [];
+    if (!list.length) list = await fetchCat("top");
+    if (pageMovieId !== token) return;
+    list = list.filter(x => x.id !== m.id).slice(0, 14);
+    $("pgRecs").innerHTML = list.map(card).join("") || `<span class="ppl">No recommendations found.</span>`;
+  } catch (e) {
+    if (pageMovieId === token) $("pgRecs").innerHTML = `<span class="ppl">Couldn't load recommendations.</span>`;
+  }
+}
+
+pageEl.addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest("[data-pg-play]")) {
+    if (PLAY_URL) window.open(PLAY_URL, "_blank", "noopener");
+    return;
+  }
+  if (t.closest("[data-pg-trailer]")) {
+    $("mvTrailer").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const load = t.closest("[data-tr-load]");
+  if (load) loadTrailer(load.dataset.trLoad);
+});
+</script>
 </body>
 </html>
