@@ -1,1 +1,112 @@
-<h1>hello</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineVault</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#0b0b12;color:#f5f5f7}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 5%;position:sticky;top:0;background:#0b0b12ee;border-bottom:1px solid #22223a;z-index:5}
+.logo{font-size:1.5rem;font-weight:800;background:linear-gradient(90deg,#e50914,#ff8a00);-webkit-background-clip:text;color:transparent}
+input{padding:10px 16px;border-radius:30px;border:1px solid #2a2a44;background:#161623;color:#fff;width:min(300px,100%);font-size:1rem;outline:none}
+input:focus{border-color:#e50914}
+.hero{min-height:55vh;display:flex;align-items:flex-end;padding:0 5% 50px;background:radial-gradient(circle at 75% 25%,#e5091480,transparent 55%),linear-gradient(120deg,#3b0764,#0b0b12)}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);margin-bottom:10px}
+.hero p{color:#cfcfe0;margin-bottom:20px;max-width:520px}
+button{cursor:pointer;border:none;font:inherit}
+.btn{background:#e50914;color:#fff;padding:12px 26px;border-radius:30px;font-weight:700}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:20px 5%}
+.chip{flex-shrink:0;padding:8px 18px;border-radius:30px;background:#161623;color:#9a9ab0;border:1px solid #2a2a44}
+.chip.on{background:#e50914;color:#fff;border-color:#e50914}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px;padding:10px 5% 60px}
+.card{border-radius:14px;overflow:hidden;background:#161623;cursor:pointer;transition:transform .3s}
+.card:hover{transform:translateY(-8px)}
+.poster{aspect-ratio:2/3;padding:14px;display:flex;align-items:flex-end;font-weight:800;font-size:1.1rem;position:relative;text-shadow:0 2px 8px #000}
+.rate{position:absolute;top:10px;right:10px;background:#000a;color:#ff8a00;padding:3px 8px;border-radius:8px;font-size:.8rem}
+.info{padding:10px 12px;font-size:.85rem;color:#9a9ab0}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal.open{display:flex}
+.box{background:#161623;border-radius:18px;padding:26px;max-width:460px;width:100%;position:relative}
+.mp{height:180px;border-radius:12px;margin-bottom:18px}
+.box h2{margin-bottom:6px}
+.box p{color:#cfcfdc;margin:12px 0 20px}
+.x{position:absolute;top:12px;right:12px;background:#2a2a44;color:#fff;width:34px;height:34px;border-radius:50%}
+.empty{color:#9a9ab0;padding:40px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CINEVAULT</div>
+  <input id="q" type="search" placeholder="Search movies...">
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Welcome to CineVault</h1>
+    <p>Discover the best movies, all in one place.</p>
+    <button class="btn" onclick="grid.scrollIntoView({behavior:'smooth'})">▶ Browse Movies</button>
+  </div>
+</section>
+
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)close()">
+  <div class="box">
+    <button class="x" onclick="close()">✕</button>
+    <div class="mp" id="mp"></div>
+    <h2 id="mt"></h2>
+    <div class="info" id="mi"></div>
+    <p id="md"></p>
+  </div>
+</div>
+
+<script>
+const movies = [
+  { t:"Neon Horizon", y:2025, g:"Sci-Fi", r:8.7, c:["#0ea5e9","#6366f1"], d:"A rogue engineer uncovers a secret that could plunge the world into darkness." },
+  { t:"The Last Ember", y:2024, g:"Drama", r:8.2, c:["#f97316","#be123c"], d:"A retired firefighter returns home to face a past he thought he had buried." },
+  { t:"Shadow Protocol", y:2025, g:"Action", r:7.9, c:["#111827","#dc2626"], d:"A former agent must stop a rogue network before it compromises every government." },
+  { t:"Whispers of Rain", y:2023, g:"Romance", r:7.6, c:["#14b8a6","#7c3aed"], d:"Two strangers meet during a storm and discover that some connections are worth the wait." },
+  { t:"Iron Summit", y:2024, g:"Action", r:8.0, c:["#64748b","#eab308"], d:"A climbing crew races against time and betrayal to reach the world's most dangerous peak." },
+  { t:"Midnight Carnival", y:2025, g:"Horror", r:7.3, c:["#4c1d95","#059669"], d:"When a traveling carnival arrives in town, the visitors start disappearing one by one." }
+];
+
+let genre = "All", query = "";
+const genres = ["All", ...new Set(movies.map(m => m.g))];
+
+function renderChips() {
+  chips.innerHTML = genres.map(g =>
+    `<button class="chip ${g===genre?'on':''}" onclick="setGenre('${g}')">${g}</button>`).join("");
+}
+
+function render() {
+  const list = movies.filter(m =>
+    (genre === "All" || m.g === genre) && m.t.toLowerCase().includes(query));
+  grid.innerHTML = list.length ? list.map(m => `
+    <div class="card" onclick="show(${movies.indexOf(m)})">
+      <div class="poster" style="background:linear-gradient(160deg,${m.c[0]},${m.c[1]})">
+        <span class="rate">★ ${m.r}</span>${m.t}
+      </div>
+      <div class="info">${m.y} · ${m.g}</div>
+    </div>`).join("") : `<p class="empty">No movies found.</p>`;
+}
+
+function setGenre(g) { genre = g; renderChips(); render(); }
+function show(i) {
+  const m = movies[i];
+  mp.style.background = `linear-gradient(160deg,${m.c[0]},${m.c[1]})`;
+  mt.textContent = m.t;
+  mi.textContent = `${m.y} · ${m.g} · ★ ${m.r}`;
+  md.textContent = m.d;
+  modal.classList.add("open");
+}
+function close() { modal.classList.remove("open"); }
+
+q.addEventListener("input", e => { query = e.target.value.toLowerCase(); render(); });
+renderChips();
+render();
+</script>
+</body>
+</html>
