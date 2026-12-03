@@ -1160,5 +1160,156 @@ pageEl.addEventListener("click", e => {
   b.setAttribute("aria-expanded", String(open));
 });
 </script>
+<style>
+#page{background:#08080d;color:#f4f4f8;overflow-x:hidden}
+#page .dp-hero{min-height:min(72vh,640px);padding:24px 6% 44px}
+#page .dp-hero::before{background:linear-gradient(to top,#08080d 0%,rgba(8,8,13,.9) 18%,rgba(8,8,13,.35) 55%,rgba(8,8,13,.15) 100%),linear-gradient(90deg,rgba(8,8,13,.94) 0%,rgba(8,8,13,.55) 45%,rgba(8,8,13,.05) 80%),radial-gradient(55% 45% at 90% 10%,rgba(139,92,246,.14),transparent 70%)}
+#page .dp-title{font-size:clamp(2rem,5.6vw,3.4rem);font-weight:800;letter-spacing:-.8px}
+#page .dp-meta{align-items:center;gap:8px 12px;color:#aab4c5;font-size:.9rem}
+#page .dp-rating{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.22);color:#fbbf24;font-weight:700;font-size:.86rem}
+#page .dp-rating small{color:#c9a84a;font-size:.68rem;font-weight:600;letter-spacing:.5px}
+#page .dp-genre-row{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 22px}
+#page .dp-tag{padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;font-size:.8rem;line-height:1}
+#page .dp-actions{display:flex;gap:10px;flex-wrap:wrap}
+#page .dp-btn{height:48px;padding:0 22px;font-size:.95rem;font-weight:600;gap:8px;border-radius:999px;transition:transform .2s,background .25s,border-color .25s}
+#page .dp-play{background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;box-shadow:0 8px 22px rgba(139,92,246,.28)}
+#page .dp-trailer-btn,#page .dp-wl{background:rgba(255,255,255,.07);color:#f4f4f8;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#page .dp-wl svg{width:15px;height:15px;flex-shrink:0}
+#page .dp-wl.on{background:rgba(139,92,246,.14);border-color:rgba(139,92,246,.42);color:#eadcff}
+#page .dp-wl.on svg{fill:currentColor}
+#page .dp-desc-btn{height:32px;padding:0 14px;margin-top:14px;font-size:.78rem;border-radius:999px;color:#aab4c5;background:transparent;border:1px solid rgba(255,255,255,.12)}
+#page .dp-desc{margin-top:12px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#d4dbe7;font-size:.94rem;line-height:1.7}
+#page .dp-sec{padding:36px 6% 0;max-width:1180px;margin:0 auto}
+#page .dp-sh{margin-bottom:14px}
+#page .dp-sh h2{font-size:1.25rem;font-weight:700;letter-spacing:-.2px}
+#page .dp-sh h2::after{content:"";display:block;width:28px;height:2px;margin-top:8px;border-radius:2px;background:linear-gradient(90deg,#22d3ee,#8b5cf6)}
+#page .dp-stage{aspect-ratio:16/9;border-radius:20px;border:1px solid rgba(255,255,255,.07);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+#page .dp-cover::before{background:linear-gradient(to top,rgba(8,8,13,.75) 0%,rgba(8,8,13,.25) 55%,rgba(8,8,13,.12) 100%)}
+#page .dp-circle{width:72px;height:72px;font-size:1.2rem;box-shadow:0 10px 26px rgba(139,92,246,.3)}
+#page .dp-info{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:start;max-width:1180px;margin:0 auto;padding:40px 6% 0}
+#page .dp-pcard{border-radius:18px;overflow:hidden;aspect-ratio:2/3;background:#12121c;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+#page .dp-pcard img{width:100%;height:100%;object-fit:cover;display:block}
+#page .dp-lbl{color:#22d3ee;font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 12px}
+#page .dp-dir{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:30px}
+#page .dp-dir .dp-face{width:64px;height:64px;flex-shrink:0}
+#page .dp-dir-name{font-weight:700;font-size:1rem;line-height:1.25}
+#page .dp-dir-role{margin-top:3px;color:#7d8699;font-size:.78rem}
+#page .dp-face{width:72px;height:72px;border-radius:50%;overflow:hidden;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-weight:700;font-size:1rem;letter-spacing:.5px;box-shadow:0 6px 18px rgba(139,92,246,.22);border:2px solid rgba(255,255,255,.06)}
+#page .dp-face img{width:100%;height:100%;object-fit:cover;display:block}
+#page .dp-face.alt{background:linear-gradient(135deg,#0ea5e9,#8b5cf6)}
+#page .dp-cast-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:20px 12px;margin-bottom:30px}
+#page .dp-person{text-align:center;min-width:0}
+#page .dp-person .dp-face{width:76px;height:76px;margin:0 auto}
+#page .dp-pn{margin-top:10px;font-size:.84rem;font-weight:600;line-height:1.25;color:#e8ecf4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+#page .dp-pr{margin-top:3px;font-size:.7rem;color:#6f788b}
+#page .dp-genres{display:flex;flex-wrap:wrap;gap:8px}
+#page .dp-link{margin-top:6px}
+#page .dp-rail{gap:14px;padding-bottom:12px}
+#page .dp-card{flex-basis:146px}
+@media(max-width:760px){
+  #page .dp-hero{min-height:min(68vh,560px);padding:18px 5% 32px}
+  #page .dp-title{font-size:2rem}
+  #page .dp-meta{font-size:.82rem}
+  #page .dp-genre-row{margin-bottom:18px}
+  #page .dp-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #page .dp-play{grid-column:1/-1}
+  #page .dp-btn{height:46px;padding:0 10px;font-size:.9rem;min-width:0;justify-content:center}
+  #page .dp-sec{padding:30px 5% 0}
+  #page .dp-info{grid-template-columns:112px 1fr;gap:16px;padding:30px 5% 0}
+  #page .dp-pcard{border-radius:14px}
+  #page .dp-dir{flex-direction:column;align-items:flex-start;padding:12px;gap:10px;margin-bottom:0}
+  #page .dp-dir .dp-face{width:56px;height:56px}
+  #page .dp-cast-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px;padding-top:0}
+  #page .dp-person .dp-face{width:64px;height:64px}
+  #page .dp-pn{font-size:.76rem}
+  #page .dp-card{flex-basis:132px}
+}
+@media(max-width:380px){
+  #page .dp-btn{font-size:.82rem;padding:0 6px;gap:5px}
+  #page .dp-wl svg{display:none}
+  #page .dp-cast-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px}
+  #page .dp-person .dp-face{width:58px;height:58px}
+}
+</style>
+<script>
+/* Real actor/director photos go here as name -> image URL (for example, from TMDB later).
+   Names not listed here show styled initials. */
+const PHOTOS = {};
+
+function faceHTML(name, cls = "") {
+  const url = PHOTOS[name];
+  const ini = String(name).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  return `<div class="dp-face ${cls}">${url ? `<img src="${esc(url)}" alt="${esc(name)}" loading="lazy" onerror="this.parentNode.textContent='${esc(ini)}'">` : esc(ini)}</div>`;
+}
+
+function renderPage(m) {
+  pageMovieId = m.id;
+  const yt = trailerOf(m);
+  const imdb = String(m.imdb_id || m.id || "");
+  const link = imdb.startsWith("tt") ? `https://www.imdb.com/title/${imdb}` : "";
+  const genres = (m.genres || []).slice(0, 3);
+  const bg = bgOf(m);
+  const meta = [m.releaseInfo || m.year, m.runtime].filter(Boolean);
+  const saved = wlHas(m.id);
+  const directors = (m.director || []).slice(0, 2);
+  const cast = (m.cast || []).slice(0, 12);
+
+  const cover = yt
+    ? `<button class="dp-cover" data-tr-load="${esc(yt)}" style="background-image:url('${esc(bg)}')" aria-label="Play trailer"><span class="dp-circle">▶</span></button>`
+    : `<div class="dp-empty">Trailer coming soon</div>`;
+
+  pageEl.innerHTML = `
+    <div class="dp">
+      <nav class="dp-nav">
+        <div class="dp-brand">CINEVAULT</div>
+        <button class="dp-close" data-pg-close aria-label="Close">✕</button>
+      </nav>
+
+      <header class="dp-hero">
+        <div class="dp-bg" style="background-image:url('${esc(bg)}')"></div>
+        <div class="dp-copy">
+          <h1 class="dp-title">${esc(m.name)}</h1>
+          <div class="dp-meta">
+            ${m.imdbRating ? `<span class="dp-rating">★ ${esc(m.imdbRating)} <small>IMDb</small></span>` : ""}
+            ${meta.map(x => `<span>${esc(x)}</span>`).join("")}
+          </div>
+          ${genres.length ? `<div class="dp-genre-row">${genres.map(g => `<span class="dp-tag">${esc(g)}</span>`).join("")}</div>` : ""}
+          <div class="dp-actions">
+            <button class="dp-btn dp-play" data-pg-play>▶ Play</button>
+            <button class="dp-btn dp-trailer-btn" data-pg-trailer>Trailer</button>
+            <button class="dp-btn dp-wl ${saved ? "on" : ""}" data-wl="${esc(m.id)}" aria-pressed="${saved}">${BOOKMARK_ICON}<span class="wl-txt">${saved ? "Saved" : "Watchlist"}</span></button>
+          </div>
+          <button class="dp-desc-btn" data-dp-desc aria-expanded="false">Description</button>
+          <p class="dp-desc" id="dpDesc" hidden>${esc(m.description || "No description available.")}</p>
+        </div>
+      </header>
+
+      <section class="dp-sec" id="mvTrailer">
+        <div class="dp-sh"><h2>Trailer</h2></div>
+        <div class="dp-stage" id="mvStage">${cover}</div>
+      </section>
+
+      <section class="dp-info">
+        <aside>
+          ${m.poster ? `<div class="dp-pcard"><img src="${esc(m.poster)}" alt="${esc(m.name)} poster"></div>` : ""}
+        </aside>
+        <div>
+          ${directors.length ? `<p class="dp-lbl">Director</p>${directors.map(d => `
+            <div class="dp-dir">${faceHTML(d, "alt")}<div><div class="dp-dir-name">${esc(d)}</div><div class="dp-dir-role">Director</div></div></div>`).join("")}` : ""}
+          ${genres.length ? `<p class="dp-lbl">Genres</p><div class="dp-genres">${genres.map(g => `<span class="dp-tag">${esc(g)}</span>`).join("")}</div>` : ""}
+          ${link ? `<div><a class="dp-link dp-btn dp-trailer-btn" href="${link}" target="_blank" rel="noopener">View on IMDb ↗</a></div>` : ""}
+        </div>
+        ${cast.length ? `<div style="grid-column:1/-1"><p class="dp-lbl" style="margin-top:8px">Cast</p>
+          <div class="dp-cast-grid">${cast.map(c => `<div class="dp-person">${faceHTML(c)}<div class="dp-pn">${esc(c)}</div></div>`).join("")}</div></div>` : ""}
+      </section>
+
+      <section class="dp-sec">
+        <div class="dp-sh"><h2>More like this</h2></div>
+        <div class="dp-rail" id="pgRecs"><span class="dp-muted">Loading...</span></div>
+      </section>
+    </div>`;
+  loadRecs(m);
+}
+</script>
 </body>
 </html>
