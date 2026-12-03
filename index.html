@@ -10,66 +10,47 @@
 body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:#f5f5f7;overflow-x:hidden}
 button,input{font:inherit;border:none;outline:none}
 button{cursor:pointer}
-
-/* Header */
 header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 5%;background:rgba(7,7,12,.75);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
 .logo{font-size:1.5rem;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--red),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .search{width:min(300px,100%);padding:11px 18px;border-radius:30px;background:#ffffff0d;border:1px solid #ffffff1a;color:#fff;transition:.25s}
 .search:focus{background:#ffffff14;box-shadow:0 0 0 3px #e5091440}
-
-/* Hero */
-.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;padding:0 5% 56px;overflow:hidden;isolation:isolate}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;z-index:-1;animation:float 12s ease-in-out infinite alternate}
-.orb.a{width:420px;height:420px;background:#e50914;top:-120px;right:-80px}
-.orb.b{width:380px;height:380px;background:#7c3aed;bottom:-140px;left:-100px;animation-delay:-5s}
+.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;padding:0 5% 56px;overflow:hidden;isolation:isolate;background:#14141f center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg) 8%,#07070ccc 55%,#07070c66)}
 .hero-inner{max-width:580px;transition:opacity .5s,transform .5s}
 .hero-inner.swap{opacity:0;transform:translateY(14px)}
 .tag{display:inline-block;padding:5px 14px;border-radius:20px;background:#ffffff1a;font-size:.8rem;font-weight:700;color:var(--gold);margin-bottom:14px}
 .hero h1{font-size:clamp(2.4rem,7vw,4.2rem);font-weight:900;line-height:1.02;margin-bottom:12px}
-.hero p{color:#d6d6e4;margin-bottom:24px;font-size:1.05rem}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{padding:13px 28px;border-radius:30px;font-weight:700;transition:.25s}
+.hero p{color:#d6d6e4;margin-bottom:24px;font-size:1.05rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.btn{padding:13px 28px;border-radius:30px;font-weight:700;transition:.25s;color:#fff;display:inline-block}
 .btn.primary{background:#fff;color:#000}
-.btn.ghost{background:#ffffff1a;color:#fff;backdrop-filter:blur(6px)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px #0006}
-
-/* Chips */
 .chips{display:flex;gap:10px;overflow-x:auto;padding:24px 5% 6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex-shrink:0;padding:9px 20px;border-radius:30px;background:#ffffff0d;color:#a7a7bd;border:1px solid #ffffff1a;transition:.25s}
 .chip:hover{color:#fff}
 .chip.on{background:linear-gradient(90deg,var(--red),#ff4d4d);color:#fff;border-color:transparent;box-shadow:0 6px 18px #e5091455}
-
 h2.sec{padding:26px 5% 0;font-size:1.35rem;font-weight:800}
-
-/* Grid & cards */
+.status{display:none;padding:30px 5%;color:#8e8ea6;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:24px;padding:20px 5% 70px}
 .card{position:relative;border-radius:16px;overflow:hidden;background:var(--card);cursor:pointer;transition:transform .35s,box-shadow .35s;animation:up .6s both}
 .card:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 24px 50px #000a,0 0 0 1px #ffffff20}
-.poster{position:relative;aspect-ratio:2/3;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.poster .init{font-size:5.5rem;font-weight:900;opacity:.18;position:absolute;transform:translateY(-10%)}
-.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000d,transparent 50%)}
-.poster::before{content:"";position:absolute;inset:-50% -20%;background:linear-gradient(115deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(-100%);transition:transform .9s;z-index:2}
-.card:hover .poster::before{transform:translateX(100%)}
-.pt{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font-weight:800;font-size:1.1rem;line-height:1.2}
+.poster{position:relative;aspect-ratio:2/3;overflow:hidden;background:#1c1c2e}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000d,transparent 50%);pointer-events:none}
+.pt{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font-weight:800;font-size:1.05rem;line-height:1.2}
 .badge{position:absolute;top:10px;right:10px;z-index:1;padding:4px 10px;border-radius:10px;background:#000b;backdrop-filter:blur(6px);color:var(--gold);font-weight:800;font-size:.8rem}
 .meta{padding:11px 14px 14px;font-size:.85rem;color:#8e8ea6;display:flex;justify-content:space-between}
-.empty{grid-column:1/-1;text-align:center;color:#8e8ea6;padding:60px 0}
-
-/* Modal */
 .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:#000b;backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
 .modal.open{opacity:1;pointer-events:auto}
-.box{position:relative;width:min(460px,100%);background:var(--card);border-radius:22px;overflow:hidden;transform:scale(.92);transition:transform .35s}
+.box{position:relative;width:min(480px,100%);max-height:90vh;overflow-y:auto;background:var(--card);border-radius:22px;transform:scale(.92);transition:transform .35s}
 .modal.open .box{transform:none}
-.mp{height:220px;display:flex;align-items:flex-end;padding:20px;position:relative}
+.mp{height:220px;background:#1c1c2e center/cover no-repeat;position:relative}
 .mp::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--card),transparent 60%)}
-.mp h2{position:relative;z-index:1;font-size:1.9rem;font-weight:900;line-height:1.1}
-.body{padding:20px 24px 26px}
+.body{padding:18px 24px 26px}
+.body h2{font-size:1.8rem;font-weight:900;line-height:1.1;margin-bottom:8px}
 .info{color:#a7a7bd;font-size:.9rem;margin-bottom:12px}
 .body p{color:#d6d6e4;margin-bottom:20px}
 .x{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:#000a;color:#fff;font-size:1rem}
-
-@keyframes float{to{transform:translate(40px,30px) scale(1.1)}}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
 </style>
@@ -81,95 +62,132 @@ h2.sec{padding:26px 5% 0;font-size:1.35rem;font-weight:800}
   <input id="q" class="search" type="search" placeholder="Search movies...">
 </header>
 
-<section class="hero">
-  <div class="orb a"></div><div class="orb b"></div>
+<section class="hero" id="heroBox">
   <div class="hero-inner" id="hero"></div>
 </section>
 
 <div class="chips" id="chips"></div>
-<h2 class="sec" id="sec">All Movies</h2>
+<h2 class="sec" id="sec">Top Movies</h2>
+<div class="status" id="status">Loading movies...</div>
 <div class="grid" id="grid"></div>
 
 <div class="modal" id="modal">
   <div class="box">
     <button class="x" id="x">✕</button>
-    <div class="mp" id="mp"><h2 id="mt"></h2></div>
+    <div class="mp" id="mp"></div>
     <div class="body">
+      <h2 id="mt"></h2>
       <div class="info" id="mi"></div>
       <p id="md"></p>
-      <button class="btn primary">▶ Watch Trailer</button>
+      <a id="mlink" target="_blank" rel="noopener" class="btn primary">View on IMDb</a>
     </div>
   </div>
 </div>
 
 <script>
-const movies = [
-  {t:"Neon Horizon",y:2025,g:"Sci-Fi",r:8.7,c:["#0ea5e9","#6366f1"],d:"In a city powered by light, a rogue engineer uncovers a secret that could plunge the world into darkness."},
-  {t:"The Last Ember",y:2024,g:"Drama",r:8.2,c:["#f97316","#be123c"],d:"A retired firefighter returns to his hometown to face a past he thought he had buried."},
-  {t:"Shadow Protocol",y:2025,g:"Action",r:7.9,c:["#111827","#dc2626"],d:"A former agent must stop a rogue network before it compromises every government on Earth."},
-  {t:"Whispers of Rain",y:2023,g:"Romance",r:7.6,c:["#14b8a6","#7c3aed"],d:"Two strangers meet during a storm and discover that some connections are worth the wait."},
-  {t:"Iron Summit",y:2024,g:"Action",r:8.0,c:["#64748b","#eab308"],d:"A climbing crew races against time and betrayal to reach the world's most dangerous peak."},
-  {t:"Midnight Carnival",y:2025,g:"Horror",r:7.3,c:["#4c1d95","#059669"],d:"When a traveling carnival arrives in town, visitors start disappearing one by one."}
-];
-const grad = m => `linear-gradient(160deg,${m.c[0]},${m.c[1]})`;
-const genres = ["All", ...new Set(movies.map(m => m.g))];
-let genre = "All", query = "", featured = 0;
+const API = "https://v3-cinemeta.strem.io";
+const GENRES = ["All","Action","Comedy","Drama","Horror","Romance","Sci-Fi","Thriller","Animation"];
+let genre = "All", query = "", items = [], featured = 0, timer = null, searchT = null;
 
-// Rotating hero
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function getJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+async function load() {
+  status.style.display = "block";
+  status.textContent = "Loading movies...";
+  grid.innerHTML = "";
+  try {
+    let url;
+    if (query) url = `${API}/catalog/movie/top/search=${encodeURIComponent(query)}.json`;
+    else if (genre !== "All") url = `${API}/catalog/movie/top/genre=${encodeURIComponent(genre)}.json`;
+    else url = `${API}/catalog/movie/top.json`;
+
+    const data = await getJSON(url);
+    items = (data.metas || []).filter(m => m.poster || m.name);
+    sec.textContent = query ? `Results for "${query}"` : genre === "All" ? "Top Movies" : genre;
+    status.style.display = items.length ? "none" : "block";
+    status.textContent = "No movies found.";
+    renderGrid();
+    featured = 0;
+    if (!query && genre === "All") { renderHero(); startHero(); }
+    else { clearInterval(timer); hero.innerHTML = ""; heroBox.style.backgroundImage = ""; }
+  } catch (e) {
+    status.style.display = "block";
+    status.textContent = "Couldn't load movies. Check your connection, or try again in a moment.";
+    console.error(e);
+  }
+}
+
 function renderHero() {
-  const m = movies[featured];
+  if (!items.length) return;
+  const m = items[featured % items.length];
+  heroBox.style.backgroundImage = `url("${m.background || m.poster || ""}")`;
   hero.classList.add("swap");
   setTimeout(() => {
     hero.innerHTML = `
-      <span class="tag">★ ${m.r} · Featured · ${m.y}</span>
-      <h1>${m.t}</h1>
-      <p>${m.d}</p>
-      <div class="btns">
-        <button class="btn primary" onclick="show(${movies.indexOf(m)})">▶ Watch Now</button>
-        <button class="btn ghost" onclick="show(${movies.indexOf(m)})">More Info</button>
-      </div>`;
+      <span class="tag">★ ${esc(m.imdbRating || "—")} · ${esc(m.releaseInfo || m.year || "")}</span>
+      <h1>${esc(m.name)}</h1>
+      <p>${esc(m.description || "")}</p>
+      <button class="btn primary" data-open="${featured % items.length}">▶ More Info</button>`;
     hero.classList.remove("swap");
   }, 400);
 }
-setInterval(() => { featured = (featured + 1) % movies.length; renderHero(); }, 6000);
+
+function startHero() {
+  clearInterval(timer);
+  if (items.length > 1) timer = setInterval(() => { featured = (featured + 1) % items.length; renderHero(); }, 7000);
+}
 
 function renderChips() {
-  chips.innerHTML = genres.map(g =>
-    `<button class="chip ${g === genre ? 'on' : ''}" onclick="setGenre('${g}')">${g}</button>`).join("");
+  chips.innerHTML = GENRES.map(g => `<button class="chip ${g === genre ? "on" : ""}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
 }
 
-function render() {
-  const list = movies.filter(m =>
-    (genre === "All" || m.g === genre) && m.t.toLowerCase().includes(query));
-  sec.textContent = genre === "All" ? "All Movies" : genre;
-  grid.innerHTML = list.length ? list.map(m => `
-    <div class="card" onclick="show(${movies.indexOf(m)})">
-      <div class="poster" style="background:${grad(m)}">
-        <span class="init">${m.t[0]}</span>
-        <span class="badge">★ ${m.r}</span>
-        <span class="pt">${m.t}</span>
+function renderGrid() {
+  grid.innerHTML = items.map((m, i) => `
+    <div class="card" data-i="${i}">
+      <div class="poster">
+        ${m.poster ? `<img src="${esc(m.poster)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+        ${m.imdbRating ? `<span class="badge">★ ${esc(m.imdbRating)}</span>` : ""}
+        <span class="pt">${esc(m.name)}</span>
       </div>
-      <div class="meta"><span>${m.y}</span><span>${m.g}</span></div>
-    </div>`).join("") : `<p class="empty">No movies found.</p>`;
+      <div class="meta"><span>${esc(m.releaseInfo || m.year || "")}</span><span>${esc((m.genres || [])[0] || "")}</span></div>
+    </div>`).join("");
 }
 
-function setGenre(g) { genre = g; renderChips(); render(); }
 function show(i) {
-  const m = movies[i];
-  mp.style.background = grad(m);
-  mt.textContent = m.t;
-  mi.textContent = `${m.y} · ${m.g} · ★ ${m.r}`;
-  md.textContent = m.d;
+  const m = items[i];
+  if (!m) return;
+  mp.style.backgroundImage = `url("${m.background || m.poster || ""}")`;
+  mt.textContent = m.name;
+  mi.textContent = [m.releaseInfo || m.year, m.runtime, m.imdbRating && "★ " + m.imdbRating, (m.genres || []).join(", ")].filter(Boolean).join(" · ");
+  md.textContent = m.description || "No description available.";
+  const id = m.imdb_id || m.id;
+  mlink.href = id && String(id).startsWith("tt") ? `https://www.imdb.com/title/${id}` : "#";
   modal.classList.add("open");
 }
 function close() { modal.classList.remove("open"); }
-x.onclick = close;
-modal.onclick = e => { if (e.target === modal) close(); };
-q.addEventListener("input", e => { query = e.target.value.toLowerCase(); render(); });
 
-renderHero();
+grid.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) show(+c.dataset.i); });
+hero.addEventListener("click", e => { if (e.target.dataset.open) show(+e.target.dataset.open); });
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  genre = b.dataset.g; query = ""; q.value = "";
+  renderChips(); load();
+});
+q.addEventListener("input", e => {
+  clearTimeout(searchT);
+  searchT = setTimeout(() => { query = e.target.value.trim(); load(); }, 400);
+});
+x.onclick = close;
+modal.addEventListener("click", e => { if (e.target === modal) close(); });
+
 renderChips();
-render();
+load();
 </script>
 </body>
 </html>
