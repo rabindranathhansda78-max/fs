@@ -6,105 +6,168 @@
 <title>CineVault</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#0b0b12;color:#f5f5f7}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 5%;position:sticky;top:0;background:#0b0b12ee;border-bottom:1px solid #22223a;z-index:5}
-.logo{font-size:1.5rem;font-weight:800;background:linear-gradient(90deg,#e50914,#ff8a00);-webkit-background-clip:text;color:transparent}
-input{padding:10px 16px;border-radius:30px;border:1px solid #2a2a44;background:#161623;color:#fff;width:min(300px,100%);font-size:1rem;outline:none}
-input:focus{border-color:#e50914}
-.hero{min-height:55vh;display:flex;align-items:flex-end;padding:0 5% 50px;background:radial-gradient(circle at 75% 25%,#e5091480,transparent 55%),linear-gradient(120deg,#3b0764,#0b0b12)}
-.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);margin-bottom:10px}
-.hero p{color:#cfcfe0;margin-bottom:20px;max-width:520px}
-button{cursor:pointer;border:none;font:inherit}
-.btn{background:#e50914;color:#fff;padding:12px 26px;border-radius:30px;font-weight:700}
-.chips{display:flex;gap:10px;overflow-x:auto;padding:20px 5%}
-.chip{flex-shrink:0;padding:8px 18px;border-radius:30px;background:#161623;color:#9a9ab0;border:1px solid #2a2a44}
-.chip.on{background:#e50914;color:#fff;border-color:#e50914}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px;padding:10px 5% 60px}
-.card{border-radius:14px;overflow:hidden;background:#161623;cursor:pointer;transition:transform .3s}
-.card:hover{transform:translateY(-8px)}
-.poster{aspect-ratio:2/3;padding:14px;display:flex;align-items:flex-end;font-weight:800;font-size:1.1rem;position:relative;text-shadow:0 2px 8px #000}
-.rate{position:absolute;top:10px;right:10px;background:#000a;color:#ff8a00;padding:3px 8px;border-radius:8px;font-size:.8rem}
-.info{padding:10px 12px;font-size:.85rem;color:#9a9ab0}
-.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
-.modal.open{display:flex}
-.box{background:#161623;border-radius:18px;padding:26px;max-width:460px;width:100%;position:relative}
-.mp{height:180px;border-radius:12px;margin-bottom:18px}
-.box h2{margin-bottom:6px}
-.box p{color:#cfcfdc;margin:12px 0 20px}
-.x{position:absolute;top:12px;right:12px;background:#2a2a44;color:#fff;width:34px;height:34px;border-radius:50%}
-.empty{color:#9a9ab0;padding:40px 0}
+:root{--red:#e50914;--gold:#ffb400;--bg:#07070c;--card:#12121c}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:#f5f5f7;overflow-x:hidden}
+button,input{font:inherit;border:none;outline:none}
+button{cursor:pointer}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 5%;background:rgba(7,7,12,.75);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.logo{font-size:1.5rem;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--red),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.search{width:min(300px,100%);padding:11px 18px;border-radius:30px;background:#ffffff0d;border:1px solid #ffffff1a;color:#fff;transition:.25s}
+.search:focus{background:#ffffff14;box-shadow:0 0 0 3px #e5091440}
+
+/* Hero */
+.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;padding:0 5% 56px;overflow:hidden;isolation:isolate}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;z-index:-1;animation:float 12s ease-in-out infinite alternate}
+.orb.a{width:420px;height:420px;background:#e50914;top:-120px;right:-80px}
+.orb.b{width:380px;height:380px;background:#7c3aed;bottom:-140px;left:-100px;animation-delay:-5s}
+.hero-inner{max-width:580px;transition:opacity .5s,transform .5s}
+.hero-inner.swap{opacity:0;transform:translateY(14px)}
+.tag{display:inline-block;padding:5px 14px;border-radius:20px;background:#ffffff1a;font-size:.8rem;font-weight:700;color:var(--gold);margin-bottom:14px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.2rem);font-weight:900;line-height:1.02;margin-bottom:12px}
+.hero p{color:#d6d6e4;margin-bottom:24px;font-size:1.05rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:13px 28px;border-radius:30px;font-weight:700;transition:.25s}
+.btn.primary{background:#fff;color:#000}
+.btn.ghost{background:#ffffff1a;color:#fff;backdrop-filter:blur(6px)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px #0006}
+
+/* Chips */
+.chips{display:flex;gap:10px;overflow-x:auto;padding:24px 5% 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:9px 20px;border-radius:30px;background:#ffffff0d;color:#a7a7bd;border:1px solid #ffffff1a;transition:.25s}
+.chip:hover{color:#fff}
+.chip.on{background:linear-gradient(90deg,var(--red),#ff4d4d);color:#fff;border-color:transparent;box-shadow:0 6px 18px #e5091455}
+
+h2.sec{padding:26px 5% 0;font-size:1.35rem;font-weight:800}
+
+/* Grid & cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:24px;padding:20px 5% 70px}
+.card{position:relative;border-radius:16px;overflow:hidden;background:var(--card);cursor:pointer;transition:transform .35s,box-shadow .35s;animation:up .6s both}
+.card:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 24px 50px #000a,0 0 0 1px #ffffff20}
+.poster{position:relative;aspect-ratio:2/3;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.poster .init{font-size:5.5rem;font-weight:900;opacity:.18;position:absolute;transform:translateY(-10%)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000d,transparent 50%)}
+.poster::before{content:"";position:absolute;inset:-50% -20%;background:linear-gradient(115deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(-100%);transition:transform .9s;z-index:2}
+.card:hover .poster::before{transform:translateX(100%)}
+.pt{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font-weight:800;font-size:1.1rem;line-height:1.2}
+.badge{position:absolute;top:10px;right:10px;z-index:1;padding:4px 10px;border-radius:10px;background:#000b;backdrop-filter:blur(6px);color:var(--gold);font-weight:800;font-size:.8rem}
+.meta{padding:11px 14px 14px;font-size:.85rem;color:#8e8ea6;display:flex;justify-content:space-between}
+.empty{grid-column:1/-1;text-align:center;color:#8e8ea6;padding:60px 0}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:#000b;backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.box{position:relative;width:min(460px,100%);background:var(--card);border-radius:22px;overflow:hidden;transform:scale(.92);transition:transform .35s}
+.modal.open .box{transform:none}
+.mp{height:220px;display:flex;align-items:flex-end;padding:20px;position:relative}
+.mp::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--card),transparent 60%)}
+.mp h2{position:relative;z-index:1;font-size:1.9rem;font-weight:900;line-height:1.1}
+.body{padding:20px 24px 26px}
+.info{color:#a7a7bd;font-size:.9rem;margin-bottom:12px}
+.body p{color:#d6d6e4;margin-bottom:20px}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:#000a;color:#fff;font-size:1rem}
+
+@keyframes float{to{transform:translate(40px,30px) scale(1.1)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">CINEVAULT</div>
-  <input id="q" type="search" placeholder="Search movies...">
+  <input id="q" class="search" type="search" placeholder="Search movies...">
 </header>
 
 <section class="hero">
-  <div>
-    <h1>Welcome to CineVault</h1>
-    <p>Discover the best movies, all in one place.</p>
-    <button class="btn" onclick="grid.scrollIntoView({behavior:'smooth'})">▶ Browse Movies</button>
-  </div>
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="hero-inner" id="hero"></div>
 </section>
 
 <div class="chips" id="chips"></div>
+<h2 class="sec" id="sec">All Movies</h2>
 <div class="grid" id="grid"></div>
 
-<div class="modal" id="modal" onclick="if(event.target===this)close()">
+<div class="modal" id="modal">
   <div class="box">
-    <button class="x" onclick="close()">✕</button>
-    <div class="mp" id="mp"></div>
-    <h2 id="mt"></h2>
-    <div class="info" id="mi"></div>
-    <p id="md"></p>
+    <button class="x" id="x">✕</button>
+    <div class="mp" id="mp"><h2 id="mt"></h2></div>
+    <div class="body">
+      <div class="info" id="mi"></div>
+      <p id="md"></p>
+      <button class="btn primary">▶ Watch Trailer</button>
+    </div>
   </div>
 </div>
 
 <script>
 const movies = [
-  { t:"Neon Horizon", y:2025, g:"Sci-Fi", r:8.7, c:["#0ea5e9","#6366f1"], d:"A rogue engineer uncovers a secret that could plunge the world into darkness." },
-  { t:"The Last Ember", y:2024, g:"Drama", r:8.2, c:["#f97316","#be123c"], d:"A retired firefighter returns home to face a past he thought he had buried." },
-  { t:"Shadow Protocol", y:2025, g:"Action", r:7.9, c:["#111827","#dc2626"], d:"A former agent must stop a rogue network before it compromises every government." },
-  { t:"Whispers of Rain", y:2023, g:"Romance", r:7.6, c:["#14b8a6","#7c3aed"], d:"Two strangers meet during a storm and discover that some connections are worth the wait." },
-  { t:"Iron Summit", y:2024, g:"Action", r:8.0, c:["#64748b","#eab308"], d:"A climbing crew races against time and betrayal to reach the world's most dangerous peak." },
-  { t:"Midnight Carnival", y:2025, g:"Horror", r:7.3, c:["#4c1d95","#059669"], d:"When a traveling carnival arrives in town, the visitors start disappearing one by one." }
+  {t:"Neon Horizon",y:2025,g:"Sci-Fi",r:8.7,c:["#0ea5e9","#6366f1"],d:"In a city powered by light, a rogue engineer uncovers a secret that could plunge the world into darkness."},
+  {t:"The Last Ember",y:2024,g:"Drama",r:8.2,c:["#f97316","#be123c"],d:"A retired firefighter returns to his hometown to face a past he thought he had buried."},
+  {t:"Shadow Protocol",y:2025,g:"Action",r:7.9,c:["#111827","#dc2626"],d:"A former agent must stop a rogue network before it compromises every government on Earth."},
+  {t:"Whispers of Rain",y:2023,g:"Romance",r:7.6,c:["#14b8a6","#7c3aed"],d:"Two strangers meet during a storm and discover that some connections are worth the wait."},
+  {t:"Iron Summit",y:2024,g:"Action",r:8.0,c:["#64748b","#eab308"],d:"A climbing crew races against time and betrayal to reach the world's most dangerous peak."},
+  {t:"Midnight Carnival",y:2025,g:"Horror",r:7.3,c:["#4c1d95","#059669"],d:"When a traveling carnival arrives in town, visitors start disappearing one by one."}
 ];
-
-let genre = "All", query = "";
+const grad = m => `linear-gradient(160deg,${m.c[0]},${m.c[1]})`;
 const genres = ["All", ...new Set(movies.map(m => m.g))];
+let genre = "All", query = "", featured = 0;
+
+// Rotating hero
+function renderHero() {
+  const m = movies[featured];
+  hero.classList.add("swap");
+  setTimeout(() => {
+    hero.innerHTML = `
+      <span class="tag">★ ${m.r} · Featured · ${m.y}</span>
+      <h1>${m.t}</h1>
+      <p>${m.d}</p>
+      <div class="btns">
+        <button class="btn primary" onclick="show(${movies.indexOf(m)})">▶ Watch Now</button>
+        <button class="btn ghost" onclick="show(${movies.indexOf(m)})">More Info</button>
+      </div>`;
+    hero.classList.remove("swap");
+  }, 400);
+}
+setInterval(() => { featured = (featured + 1) % movies.length; renderHero(); }, 6000);
 
 function renderChips() {
   chips.innerHTML = genres.map(g =>
-    `<button class="chip ${g===genre?'on':''}" onclick="setGenre('${g}')">${g}</button>`).join("");
+    `<button class="chip ${g === genre ? 'on' : ''}" onclick="setGenre('${g}')">${g}</button>`).join("");
 }
 
 function render() {
   const list = movies.filter(m =>
     (genre === "All" || m.g === genre) && m.t.toLowerCase().includes(query));
+  sec.textContent = genre === "All" ? "All Movies" : genre;
   grid.innerHTML = list.length ? list.map(m => `
     <div class="card" onclick="show(${movies.indexOf(m)})">
-      <div class="poster" style="background:linear-gradient(160deg,${m.c[0]},${m.c[1]})">
-        <span class="rate">★ ${m.r}</span>${m.t}
+      <div class="poster" style="background:${grad(m)}">
+        <span class="init">${m.t[0]}</span>
+        <span class="badge">★ ${m.r}</span>
+        <span class="pt">${m.t}</span>
       </div>
-      <div class="info">${m.y} · ${m.g}</div>
+      <div class="meta"><span>${m.y}</span><span>${m.g}</span></div>
     </div>`).join("") : `<p class="empty">No movies found.</p>`;
 }
 
 function setGenre(g) { genre = g; renderChips(); render(); }
 function show(i) {
   const m = movies[i];
-  mp.style.background = `linear-gradient(160deg,${m.c[0]},${m.c[1]})`;
+  mp.style.background = grad(m);
   mt.textContent = m.t;
   mi.textContent = `${m.y} · ${m.g} · ★ ${m.r}`;
   md.textContent = m.d;
   modal.classList.add("open");
 }
 function close() { modal.classList.remove("open"); }
-
+x.onclick = close;
+modal.onclick = e => { if (e.target === modal) close(); };
 q.addEventListener("input", e => { query = e.target.value.toLowerCase(); render(); });
+
+renderHero();
 renderChips();
 render();
 </script>
