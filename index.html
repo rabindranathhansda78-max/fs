@@ -68,7 +68,7 @@ h2.sec{padding:26px 5% 0;font-size:1.35rem;font-weight:800}
 
 <div class="chips" id="chips"></div>
 <h2 class="sec" id="sec">Top Movies</h2>
-<div class="status" id="status">Loading movies...</div>
+<div class="status" id="statusMsg">Loading movies...</div>
 <div class="grid" id="grid"></div>
 
 <div class="modal" id="modal">
@@ -98,8 +98,8 @@ async function getJSON(url) {
 }
 
 async function load() {
-  status.style.display = "block";
-  status.textContent = "Loading movies...";
+  statusMsg.style.display = "block";
+  statusMsg.textContent = "Loading movies...";
   grid.innerHTML = "";
   try {
     let url;
@@ -110,15 +110,15 @@ async function load() {
     const data = await getJSON(url);
     items = (data.metas || []).filter(m => m.poster || m.name);
     sec.textContent = query ? `Results for "${query}"` : genre === "All" ? "Top Movies" : genre;
-    status.style.display = items.length ? "none" : "block";
-    status.textContent = "No movies found.";
+    statusMsg.style.display = items.length ? "none" : "block";
+    statusMsg.textContent = "No movies found.";
     renderGrid();
     featured = 0;
     if (!query && genre === "All") { renderHero(); startHero(); }
     else { clearInterval(timer); hero.innerHTML = ""; heroBox.style.backgroundImage = ""; }
   } catch (e) {
-    status.style.display = "block";
-    status.textContent = "Couldn't load movies. Check your connection, or try again in a moment.";
+    statusMsg.style.display = "block";
+    statusMsg.textContent = "Couldn't load movies. Check your connection, or try again in a moment.";
     console.error(e);
   }
 }
