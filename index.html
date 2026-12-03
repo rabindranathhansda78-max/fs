@@ -280,5 +280,51 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet()
 
 load();
 </script>
+<style>
+.trbtn{display:inline-flex;align-items:center;gap:8px;margin:22px 10px 0 0;padding:11px 20px;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#f472b6);color:#fff;font-weight:600;border:0;cursor:pointer}
+.vid{display:none;margin:0 30px 24px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.vid.on{display:block}
+.vid iframe{width:100%;height:100%;border:0}
+@media(max-width:760px){.vid{margin:0 20px 20px}}
+</style>
+<script>
+function openSheet(id) {
+  const m = store[id];
+  if (!m) return;
+  const imdb = String(m.imdb_id || m.id || "");
+  const link = imdb.startsWith("tt") ? `https://www.imdb.com/title/${imdb}` : "";
+  const yt = (m.trailerStreams || []).find(t => t.ytId)?.ytId
+          || (m.trailers || []).find(t => t.source)?.source || "";
+  const trailerHref = yt
+    ? `https://www.youtube.com/watch?v=${yt}`
+    : `https://www.youtube.com/results?search_query=${encodeURIComponent(m.name + " official trailer")}`;
+  const facts = [m.imdbRating && `<b>★ ${esc(m.imdbRating)}</b>`, m.releaseInfo || m.year, m.runtime, ...(m.genres || []).slice(0, 3)]
+    .filter(Boolean).map(x => `<span>${String(x).startsWith("<b>") ? x : esc(x)}</span>`).join("");
+  $("sheet").innerHTML = `
+    <div>${m.poster ? `<img src="${esc(m.poster)}" alt="">` : ""}</div>
+    <div class="txt">
+      <button class="x" data-close aria-label="Close">✕</button>
+      <h2>${esc(m.name)}</h2>
+      <div class="facts">${facts}</div>
+      <p>${esc(m.description || "No description available.")}</p>
+      <div class="vid" id="vid">${yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(yt)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>` : ""}</div>
+      <button class="trbtn" data-trailer="${yt ? "embed" : "search"}" data-href="${esc(trailerHref)}">▶ Watch trailer</button>
+      ${m.director?.length ? `<div class="lbl">Director</div><div class="ppl">${esc(m.director.join(", "))}</div>` : ""}
+      ${m.cast?.length ? `<div class="lbl">Cast</div><div class="ppl">${esc(m.cast.slice(0, 6).join(", "))}</div>` : ""}
+      ${link ? `<a class="ext" href="${link}" target="_blank" rel="noopener">View on IMDb ↗</a>` : ""}
+    </div>`;
+  $("veil").classList.add("open");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-trailer]");
+  if (!b) return;
+  if (b.dataset.trailer === "embed") {
+    $("vid").classList.add("on");
+    b.hidden = true;
+  } else {
+    window.open(b.dataset.href, "_blank", "noopener");
+  }
+});
+</script>
 </body>
 </html>
