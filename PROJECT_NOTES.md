@@ -7,8 +7,7 @@ CineVault is a movie and series catalogue website, built as static HTML/CSS/JS w
 
 ## Where it lives
 - Code: https://github.com/rabindranathhansda78-max/fs
-- Live original: https://rabindranathhansda78-max.github.io/fs/
-- Live new version: https://rabindranathhansda78-max.github.io/fs/home2.html
+- Live site: https://rabindranathhansda78-max.github.io/fs/
 - Local copy: ~/fs in Termux (Android). Preview with: python3 -m http.server 8080 then open http://localhost:8080/home2.html
 - The live site only changes after git push.
 
@@ -20,7 +19,7 @@ CineVault is a movie and series catalogue website, built as static HTML/CSS/JS w
 - YouTube: trailers embedded inside CineVault via the YouTube IFrame API.
 
 ## Files in the project
-- index.html: original homepage (keep unchanged unless asked).
+- index.html: main homepage (formerly home2.html).
 - home2.html: main homepage and movie/series details sheet. Includes the hero carousel, recently viewed, trending ranks, sort, genre chips, favourites, saved tab, search, and bottom navigation.
 - cinema.css, cinema.js: Cinema Mode trailer player (play/pause, seek, volume, mute, speed, fullscreen, retry, "More videos" when multiple trailers exist).
 - series.css, series.js: series detection, season selector, and episode list from Cinemeta.
