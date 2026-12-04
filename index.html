@@ -603,7 +603,7 @@ nav .sbtn:hover{border-color:var(--b);box-shadow:0 0 0 4px #22d3ee22}
 }
 </style>
 <script>
-const PLAY_URL = "";
+const SRV = [];
 
 function trailerOf(m) {
   return (m.trailerStreams || []).find(t => t.ytId)?.ytId
@@ -693,11 +693,11 @@ async function loadRecs(m) {
 pageEl.addEventListener("click", e => {
   const t = e.target;
   if (t.closest("[data-pg-play]")) {
-    if (PLAY_URL) window.open(PLAY_URL, "_blank", "noopener");
+    playMovie();
     return;
   }
   if (t.closest("[data-pg-trailer]")) {
-    $("mvTrailer").scrollIntoView({ behavior: "smooth", block: "start" });
+    playTrailer();
     return;
   }
   const load = t.closest("[data-tr-load]");
@@ -927,8 +927,8 @@ function renderPage(m) {
       </header>
 
       <section class="dp-sec" id="mvTrailer">
-        <div class="dp-sh"><h2>Trailer</h2></div>
-        <div class="dp-stage" id="mvStage">${cover}</div>
+        <div class="dp-sh"><h2>Watch</h2></div>
+        <div class="dp-stage" id="mvStage">${cover}</div><div class="srcs" id="mvSrc"></div><div class="srcnote">Servers open in a new tab. If one fails, try the next.</div>
       </section>
 
       <section class="dp-info">
@@ -1115,8 +1115,8 @@ function renderPage(m) {
       </header>
 
       <section class="dp-sec" id="mvTrailer">
-        <div class="dp-sh"><h2>Trailer</h2></div>
-        <div class="dp-stage" id="mvStage">${cover}</div>
+        <div class="dp-sh"><h2>Watch</h2></div>
+        <div class="dp-stage" id="mvStage">${cover}</div><div class="srcs" id="mvSrc"></div><div class="srcnote">Servers open in a new tab. If one fails, try the next.</div>
       </section>
 
       <section class="dp-info">
@@ -1285,8 +1285,8 @@ function renderPage(m) {
       </header>
 
       <section class="dp-sec" id="mvTrailer">
-        <div class="dp-sh"><h2>Trailer</h2></div>
-        <div class="dp-stage" id="mvStage">${cover}</div>
+        <div class="dp-sh"><h2>Watch</h2></div>
+        <div class="dp-stage" id="mvStage">${cover}</div><div class="srcs" id="mvSrc"></div><div class="srcnote">Servers open in a new tab. If one fails, try the next.</div>
       </section>
 
       <section class="dp-info">
@@ -1310,6 +1310,66 @@ function renderPage(m) {
     </div>`;
   loadRecs(m);
 }
+</script>
+
+<style>
+.srcs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.src{padding:10px 16px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--glass);border:1px solid var(--line);color:var(--t);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.src:active{transform:scale(.97)}
+.src b{color:var(--b);font-weight:700}
+.srcnote{margin-top:10px;color:var(--m);font-size:.78rem}
+</style>
+<script>
+SRV.push(
+  ["Multi Movies", "https://multiembed.mov/?video_id={imdb}", "imdb"],
+  ["Cine Lite", "https://embed.cinelite.xyz/{tmdb}", "tmdb"],
+  ["Direct Play", "https://playimdb.com/title/{imdb}", "imdb"],
+  ["Nxsha+", "https://nxsha.space/embed/movie/{imdb}", "imdb"],
+  ["VidRift", "https://embed.vidrift.net/embed/movie/{tmdb}", "tmdb"],
+  ["Videasy", "https://player.videasy.net/movie/{tmdb}", "tmdb"],
+  ["Vidy 4K", "https://vidy.st/movie/{tmdb}", "tmdb"],
+  ["Rive", "https://rivestream.ru/embed?type=movie&id={tmdb}", "tmdb"]
+);
+
+function playTrailer() {
+  const m = store[pageMovieId];
+  if (!m) return;
+  $("mvTrailer").scrollIntoView({ behavior: "smooth", block: "start" });
+  const yt = trailerOf(m);
+  if (yt) loadTrailer(yt);
+  else window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(m.name + " official trailer")}`, "_blank", "noopener");
+}
+
+async function playMovie() {
+  const m = store[pageMovieId];
+  if (!m) return;
+  const row = $("mvSrc");
+  if (!row) return;
+  $("mvTrailer").scrollIntoView({ behavior: "smooth", block: "start" });
+  row.innerHTML = `<span class="srcnote">Finding servers...</span>`;
+  const imdb = String(m.imdb_id || m.id || "");
+  if (!imdb.startsWith("tt")) { row.innerHTML = `<span class="srcnote">No playable links for this title.</span>`; return; }
+  let tmdb = String(m.moviedb_id || "");
+  if (!tmdb) {
+    try {
+      const r = await fetch(`${API}/meta/movie/${imdb}.json`);
+      const d = await r.json();
+      if (d && d.meta) { tmdb = String(d.meta.moviedb_id || ""); store[m.id] = Object.assign(store[m.id] || {}, d.meta); }
+    } catch (e) {}
+  }
+  if (pageMovieId !== m.id) return;
+  const links = SRV.map(([n, u, k]) => {
+    const id = k === "tmdb" ? tmdb : imdb;
+    return id ? [n, u.replace("{" + k + "}", id)] : null;
+  }).filter(Boolean);
+  row.innerHTML = links.length
+    ? links.map(([n, u], i) => `<a class="src" href="${esc(u)}" target="_blank" rel="noopener"><b>${i + 1}</b>${esc(n)}</a>`).join("")
+    : `<span class="srcnote">No playable links for this title.</span>`;
+}
+
+pageEl.addEventListener("click", e => {
+  if (e.target.closest("[data-tr]")) playTrailer();
+});
 </script>
 </body>
 </html>
